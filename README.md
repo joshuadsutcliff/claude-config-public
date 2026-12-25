@@ -1,28 +1,76 @@
-# claude-config — Enforced Runtime
+<a id="readme-top"></a>
 
-A portable, public [Claude Code](https://claude.com/claude-code) configuration. The repo
-*is* `~/.claude/` on each machine, tracking only an allowlisted, non-secret slice.
+<div align="center">
+  <h1>claude-config</h1>
+  <p><strong>A portable Claude Code configuration that enforces agent budgets, routing, and delegation through hooks.</strong></p>
 
-Its distinguishing idea: **turn agent-operation conventions into executable enforcement.**
-Most operating frameworks document how an agent *should* behave (token discipline, routing,
-delegation) and trust it to comply. This one wires those rules into **hooks** — the agent is
-*blocked* from the failure mode, not merely *asked* to avoid it. An unbounded fan-out can
-silently spawn many expensive subagents and exhaust a usage window quickly; the guard hook
-makes that limit mechanical rather than aspirational.
+[![License][license-shield]][license-url]
+[![Target][target-shield]][quick-start-anchor]
+[![Memory][memory-shield]][quick-start-anchor]
+[![Hooks][hooks-shield]][try-anchor]
 
-**Prerequisite:** this config assumes a working Obsidian vault with the Claude Code CLI
-installed and running from the vault root. Starting from scratch? Do the
-[Obsidian + Claude Code setup guide](https://joshuasutcliff.com/guides/obsidian-claude-setup)
-first — it covers installation on macOS, Windows, and Linux, plus a starter `CLAUDE.md`.
+  <p>
+    <a href="#one-click-install"><strong>One-Click Install</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="#obsidian--claude-quick-start"><strong>Quick Start</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://joshuasutcliff.com/projects/claude-config-public"><strong>Project Page</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://joshuasutcliff.com/guides/obsidian-claude-setup"><strong>Setup Guide</strong></a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/joshuadsutcliff/claude-config-public/issues"><strong>Issues</strong></a>
+  </p>
+</div>
 
-Start with **`AGENT.md`** (the operating contract), then **`_index.md`** (asset registry) and
-**`docs/ARCHITECTURE.md`** (the layered design).
+<details>
+  <summary><strong>Table of Contents</strong></summary>
+  <ol>
+    <li><a href="#what-claude-config-does">What claude-config Does</a></li>
+    <li><a href="#why-use-claude-config">Why Use claude-config</a></li>
+    <li><a href="#the-system-in-seven-diagrams">The System in Seven Diagrams</a></li>
+    <li><a href="#obsidian--claude-quick-start">Obsidian + Claude Quick Start</a></li>
+    <li><a href="#one-click-install">One-Click Install</a></li>
+    <li><a href="#whats-here">What's Here</a></li>
+    <li><a href="#the-enforcement-layer-added-2026-07-26">The Enforcement Layer</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#free-model-tier--usage-adaptive-routing-added-2026-07-19">Free-Model Tier &amp; Routing</a></li>
+    <li><a href="#try-it">Try It</a></li>
+    <li><a href="#provenance">Provenance &amp; License</a></li>
+  </ol>
+</details>
+
+---
+
+## What claude-config Does
+
+- **Enforces rules with hooks:** Blocks runaway agent spawns and budget spikes before they happen.
+- **Routes prompts by weight:** Separates quick questions, medium jobs, and heavy tasks requiring approval.
+- **Delegates work to cheaper models:** Keeps expensive frontier models focused on planning and review.
+- **Uses Obsidian as memory:** Loads a small core prompt and fetches deep runbooks on demand.
+- **Adds reusable skills and workflows:** Bundles session lifecycle commands, review lenses, and council checks.
+
+### Core Enforcement Hooks
+
+- Usage guard and spawn-rate circuit breaker
+- Prompt complexity router with heavy-task approval gate
+- Conductor execution tripwire logger
+- Session duration and failure-rate watchdog
+- Post-compaction context re-grounding hook
+
+## Why Use claude-config
+
+- **Mechanical limits beat polite prompts:** Models rationalize around written rules, not scripts that return deny.
+- **Proven cost reduction:** Cut comparable session spend from 36% of a weekly cap to ~2%.
+- **One-command setup:** Installs cleanly on macOS, Linux, and Windows without overwriting existing configs.
+- **Blocks secrets from Git:** Uses `.gitignore` rules to exclude credentials, local overrides, and transcripts.
+
+**Prerequisite:** This setup expects a local Obsidian vault with [Claude Code](https://claude.com/claude-code) running from the vault root. Starting fresh? Follow the [Obsidian + Claude Code setup guide](https://joshuasutcliff.com/guides/obsidian-claude-setup) first, then inspect `AGENT.md`, `_index.md`, and `docs/ARCHITECTURE.md`.
 
 ---
 
 ## The system in seven diagrams
 
-Six diagrams cover the whole design — what runs where, what is mechanically enforced versus behaviorally expected, and what the enforcement layer measurably changed. They are drawn for both audiences: if you are new to agent orchestration, read each **What it shows** first; if you run agent fleets yourself, the **Why it's built this way** notes carry the design rationale and the incidents behind it.
+Seven diagrams cover the whole design — what runs where, what is mechanically enforced versus behaviorally expected, and what the enforcement layer measurably changed. They are drawn for both audiences: if you are new to agent orchestration, read each **What it shows** first; if you run agent fleets yourself, the **Why it's built this way** notes carry the design rationale and the incidents behind it.
 
 ### 1. Master architecture — one prompt, end to end
 
@@ -252,6 +300,19 @@ python3 scripts/verify-integrity.py   # re-hashes the tree; exits non-zero on an
 
 ## License & provenance
 
+MIT. See [LICENSE](LICENSE).
+
 This is a public, scrubbed export of a personal configuration, shared for comparison and
 reuse. No warranty. Adapt the vault-shaped commands (`/compress`, `/preserve`, `/resume`) to
-your own memory backend — they assume a notes-vault-style long-term store.
+your own memory backend, since they assume a notes-vault-style long-term store.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[license-shield]: https://img.shields.io/badge/license-MIT-green
+[license-url]: LICENSE
+[target-shield]: https://img.shields.io/badge/target-Claude%20Code-0A84FF
+[quick-start-anchor]: #obsidian--claude-quick-start
+[memory-shield]: https://img.shields.io/badge/memory-Obsidian%20Vault-7C3AED
+[hooks-shield]: https://img.shields.io/badge/hooks-Bash%20%2B%20Python%203-orange
+[try-anchor]: #try-it
